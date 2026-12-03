@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prathamesh Mungekar — AI Engineering Portfolio
 
-## Getting Started
+A premium, product-led portfolio documenting the transition from software engineering to Generative AI engineering. The site is built around systems, decisions, and lessons rather than a traditional résumé layout.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 and React 19
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- shadcn-style UI primitives with Radix Slot
+- Lucide icons
+
+## Content model
+
+All personal, project, capability, and editorial content lives in:
+
+`src/data/portfolio.json`
+
+Update that file to change site copy, project links, skills, journey milestones, or social profiles. Components only define presentation and interaction.
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this folder to a GitHub repository.
+2. Import the repository in Vercel.
+3. Keep the framework preset as Next.js.
+4. Deploy; no environment variables are required.
+5. Point the desired domain to the deployment.
+6. Update `metadataBase`, sitemap, and robots URLs if the production domain differs from `prathameshmungekar.dev`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key files
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/components/portfolio.tsx` — page composition and interactions
+- `src/components/ui/button.tsx` — reusable shadcn-style button
+- `src/data/portfolio.json` — single content source
+- `src/app/globals.css` — visual system, grids, spotlights, and accessibility
+- `src/app/opengraph-image.tsx` — generated social preview
+- `src/app/resume/page.tsx` — printable profile brief
+- `src/app/sitemap.ts` and `src/app/robots.ts` — search metadata
 
-## Deploy on Vercel
+## Design system
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The palette uses a near-black base, zinc neutrals, cyan as the primary signal, and violet/amber only to distinguish system types. Geist handles editorial text; Geist Mono labels architecture and system metadata. Motion respects the operating system’s reduced-motion preference.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Recommended next improvements
+
+- Replace the profile brief with the final résumé once supplied.
+- Add verified employment and certification details to the JSON source.
+- Add real project screenshots or short product demos.
+- Connect the writing section to an MDX content collection.
+- Fetch GitHub contribution data at build time and cache it.
+- Add privacy-friendly analytics and Core Web Vitals monitoring.

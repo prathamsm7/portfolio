@@ -1,0 +1,326 @@
+{
+  "brand": {
+    "name": "Prathamesh Mungekar",
+    "mark": "PM",
+    "title": "Generative AI Engineer",
+    "eyebrow": "Software Engineer → Generative AI Engineer",
+    "headlinePrefix": "I build intelligent",
+    "headlineHighlight": "applications",
+    "headlineSuffix": "powered by LLMs.",
+    "subheadline": "Software Engineer with 3+ years building scalable consumer apps and production Generative AI systems—RAG pipelines, LangGraph workflows, agents, and semantic search.",
+    "location": "Mumbai, Maharashtra, India",
+    "availability": "Open to Generative AI engineering roles",
+    "email": "mungekarp8@gmail.com",
+    "phone": "+91 9284149508",
+    "heroCommand": "Designing systems where models, data, and product experience work as one.",
+    "seoDescription": "Portfolio of Prathamesh Mungekar, a Generative AI Engineer building production-ready LLM apps with RAG, LangGraph, agents, Next.js, and vector search."
+  },
+  "sectionCopy": {
+    "work": {
+      "kicker": "Selected systems",
+      "title": "Products, not prompt wrappers.",
+      "description": "Each project explores a different layer of applied AI—from grounding and retrieval to structured extraction and agent orchestration."
+    },
+    "capabilities": {
+      "kicker": "Engineering capabilities",
+      "title": "Organized by what I can build.",
+      "description": "Tools matter in context. These are the capability layers I combine to move from a model experiment to a usable product."
+    },
+    "architecture": {
+      "kicker": "Architecture gallery",
+      "title": "The thinking between input and output.",
+      "description": "A system-level view of how raw intent becomes structured, grounded, and useful intelligence."
+    }
+  },
+  "navigation": [
+    { "label": "Work", "href": "#work" },
+    { "label": "Experience", "href": "#experience" },
+    { "label": "Capabilities", "href": "#capabilities" },
+    { "label": "Journey", "href": "#journey" }
+  ],
+  "links": {
+    "github": "https://github.com/prathamsm7",
+    "linkedin": "https://www.linkedin.com/in/prathamesh-mungekar/",
+    "email": "mailto:mungekarp8@gmail.com",
+    "resume": "/resume",
+    "resumePdf": "/Prathamesh_Mungekar_Resume.pdf",
+    "contact": "https://www.linkedin.com/in/prathamesh-mungekar/"
+  },
+  "proofPoints": [
+    { "value": "3+", "label": "years of experience" },
+    { "value": "3", "label": "production AI products" },
+    { "value": "RAG → Agents", "label": "systems, not demos" },
+    { "value": "₹26M+", "label": "referral revenue impact" }
+  ],
+  "story": {
+    "kicker": "The evolution",
+    "title": "The interface was only the beginning.",
+    "intro": "Frontend engineering taught me to obsess over clarity, feedback, and the person on the other side of the screen. Generative AI expanded the problem: now the experience also depends on retrieval quality, orchestration, model behavior, latency, and trust.",
+    "steps": [
+      {
+        "year": "Foundation",
+        "title": "Software engineering",
+        "description": "Built a practical foundation in JavaScript, APIs, data flow, and translating requirements into dependable software."
+      },
+      {
+        "year": "Craft",
+        "title": "Product-grade frontend",
+        "description": "Learned to make complex workflows feel simple through React, responsive systems, thoughtful state, and accessible interaction."
+      },
+      {
+        "year": "Systems",
+        "title": "Full-stack products",
+        "description": "Moved across the stack—authentication, databases, APIs, deployment, and the tradeoffs that turn a feature into a maintained product."
+      },
+      {
+        "year": "Discovery",
+        "title": "Language models",
+        "description": "Started treating LLMs as a new computing primitive, exploring structured extraction, embeddings, grounding, and tool use."
+      },
+      {
+        "year": "Now",
+        "title": "Production AI systems",
+        "description": "Building retrieval pipelines, agentic workflows, evaluations, and interfaces that make probabilistic systems understandable and useful."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "smart-match",
+      "number": "01",
+      "name": "SmartMatch",
+      "tagline": "An AI recruitment platform with resume parsing, ATS scoring, semantic matching, and interview reports.",
+      "category": "AI recruitment platform",
+      "status": "Live product",
+      "accent": "cyan",
+      "problem": "Job seekers have plenty of listings but very little signal: which role fits, why it fits, and what to improve before applying.",
+      "solution": "SmartMatch converts unstructured resumes into structured profiles, compares them with role requirements, and turns gaps into concrete next actions.",
+      "outcome": "Built resume parsing, ATS scoring, semantic job matching, and AI-generated interview reports into one recruitment workflow.",
+      "github": "https://github.com/prathamsm7/smart-match",
+      "demo": "https://smart-match-weld.vercel.app",
+      "caseStudy": "#smart-match",
+      "stack": ["Next.js", "TypeScript", "Node.js", "Gemini", "LlamaCloud Extract", "Qdrant", "Redis", "PostgreSQL"],
+      "ai": ["Structured extraction", "Zod schemas", "Semantic search", "AI interviewer", "Candidate evaluation"],
+      "tradeoffs": [
+        "Used Gemini, LlamaCloud Extract, and Zod schemas for reliable structured JSON resume outputs.",
+        "Built a resume-aware AI interviewer with adaptive follow-ups and automated evaluation.",
+        "Optimized semantic search and performance with Qdrant vector search and Redis caching."
+      ],
+      "lessons": "The quality of an AI recommendation is bounded by the quality and traceability of its intermediate representation.",
+      "architecture": {
+        "input": "Resume",
+        "stages": ["Extract", "Normalize", "Embed", "Retrieve", "Explain"],
+        "output": "Career intelligence"
+      }
+    },
+    {
+      "id": "docuvision",
+      "number": "02",
+      "name": "DocuVision",
+      "tagline": "A multimodal RAG platform for grounded conversations with PDFs and YouTube videos.",
+      "category": "Multimodal RAG",
+      "status": "Evaluation-ready",
+      "accent": "violet",
+      "problem": "Long-form knowledge is hard to navigate, and generic chat answers are impossible to trust without evidence.",
+      "solution": "DocuVision ingests video and document sources, builds a retrieval layer, streams grounded responses, and preserves citations back to source context.",
+      "outcome": "Separate ingestion and query pipelines with LangGraph, Jina reranking, streaming answers, and automated RAG evaluation.",
+      "github": "https://github.com/prathamsm7/youtube-video-notes",
+      "demo": "https://youtube-video-notes-orpin.vercel.app",
+      "caseStudy": "#docuvision",
+      "stack": ["Next.js", "LangGraph", "OpenAI", "Qdrant", "Jina AI", "Trigger.dev", "LangSmith"],
+      "ai": ["Chunking", "Semantic retrieval", "Jina reranking", "Streaming generation", "RAG evaluation"],
+      "tradeoffs": [
+        "Designed separate ingestion and query pipelines with optimized chunking and semantic retrieval.",
+        "Improved retrieval quality using OpenAI embeddings, Qdrant, and Jina reranking with streaming responses.",
+        "Built evaluation pipelines for groundedness, correctness, retrieval relevance, and context recall."
+      ],
+      "lessons": "A credible RAG product needs evaluation, citations, and failure states—not only a vector database and a prompt.",
+      "architecture": {
+        "input": "Video / PDF",
+        "stages": ["Parse", "Chunk", "Embed", "Rerank", "Ground"],
+        "output": "Cited answer"
+      }
+    },
+    {
+      "id": "safar-ai",
+      "number": "03",
+      "name": "Safar AI",
+      "tagline": "A graph-based conversational travel planner with real-time tools and multi-turn memory.",
+      "category": "Agentic workflow",
+      "status": "Live prototype",
+      "accent": "amber",
+      "problem": "Trip planning fragments intent across search tabs, weather checks, flight lists, hotel options, and an itinerary that quickly becomes stale.",
+      "solution": "Safar AI coordinates specialized planning steps through LangGraph, streams progress, asks for clarification, and preserves thread context across the journey.",
+      "outcome": "Personalized itineraries powered by weather, flight, hotel, and destination tools with clarification workflows and streaming responses.",
+      "github": "https://github.com/prathamsm7/trip-planner",
+      "demo": "https://trip-planner-jet-mu.vercel.app",
+      "caseStudy": "#safar-ai",
+      "stack": ["FastAPI", "LangGraph", "OpenAI", "Tavily", "Next.js"],
+      "ai": ["Planner agent", "Tool calling", "Conversation memory", "Clarification flows", "Streaming responses"],
+      "tradeoffs": [
+        "Modeled planning as an explicit LangGraph workflow rather than a single unconstrained agent loop.",
+        "Integrated weather, flight, hotel, and destination search through Tavily and external APIs.",
+        "Added follow-up clarification, conversation memory, and streaming for multi-turn planning."
+      ],
+      "lessons": "Agents become reliable when state, tools, and transitions are designed explicitly—and when the user can see what is happening.",
+      "architecture": {
+        "input": "Travel intent",
+        "stages": ["Clarify", "Plan", "Search", "Compare", "Compose"],
+        "output": "Actionable itinerary"
+      }
+    }
+  ],
+  "lab": {
+    "kicker": "AI experiment",
+    "name": "PersonaAI",
+    "description": "An exploration of persona-conditioned responses, prompt structure, and the boundary between useful tone adaptation and responsible model behavior.",
+    "stack": ["Next.js", "TypeScript", "OpenAI", "Prompt design"],
+    "github": "https://github.com/prathamsm7/persona-ai",
+    "demo": "https://persona-ai-six-plum.vercel.app"
+  },
+  "capabilities": [
+    {
+      "title": "Generative AI",
+      "description": "Designing the model-facing system, not only calling an API.",
+      "skills": ["Google Gemini", "OpenAI", "LangGraph", "LangChain", "RAG", "Prompt engineering", "AI agents", "Tool calling", "LLM evaluation"]
+    },
+    {
+      "title": "Frontend",
+      "description": "Making complex intelligence feel clear, fast, and trustworthy.",
+      "skills": ["JavaScript", "React.js", "Next.js", "React Native", "TypeScript", "HTML5", "CSS3", "Tailwind CSS"]
+    },
+    {
+      "title": "Backend",
+      "description": "Building the APIs and services that keep AI features durable.",
+      "skills": ["Node.js", "Express.js", "FastAPI", "REST APIs", "Webhooks"]
+    },
+    {
+      "title": "AI infrastructure",
+      "description": "Connecting retrieval, storage, and evaluation to production runtimes.",
+      "skills": ["Qdrant", "PostgreSQL", "Prisma", "Redis", "Trigger.dev", "LangSmith", "OpenEvals", "LlamaCloud Extract", "Jina AI"]
+    }
+  ],
+  "principles": [
+    {
+      "title": "Ground before generating",
+      "description": "Reliable output begins with the right evidence, retrieval strategy, and context—not a cleverer instruction."
+    },
+    {
+      "title": "Make uncertainty visible",
+      "description": "Citations, progress states, confidence cues, and useful failures are part of the AI interface."
+    },
+    {
+      "title": "Evaluate the system",
+      "description": "Model quality, retrieval quality, latency, and user value need separate feedback loops."
+    }
+  ],
+  "github": {
+    "kicker": "Building in public",
+    "title": "A repository of experiments becoming systems.",
+    "description": "The GitHub trail shows a progression from interface clones and MERN applications to retrieval pipelines, agents, orchestration, and evaluation infrastructure.",
+    "stats": [
+      { "value": "3+", "label": "Years shipping software" },
+      { "value": "TypeScript", "label": "Primary product language" },
+      { "value": "Python", "label": "AI orchestration" },
+      { "value": "2026", "label": "Active building" }
+    ],
+    "languages": [
+      { "name": "TypeScript", "share": 58 },
+      { "name": "Python", "share": 22 },
+      { "name": "JavaScript", "share": 14 },
+      { "name": "Other", "share": 6 }
+    ],
+    "note": "Snapshot synthesized from public repositories; language mix is an editorial portfolio view, not GitHub analytics."
+  },
+  "experience": {
+    "kicker": "Professional path",
+    "title": "Where the craft was sharpened.",
+    "description": "Product engineering roles shipping consumer wellness features, referral systems, and AI-assisted product experiences at scale.",
+    "roles": [
+      {
+        "company": "Mosaic Wellness Pvt. Ltd.",
+        "role": "Software Development Engineer-I",
+        "period": "Sep 2023 — Aug 2025",
+        "location": "Mumbai, India",
+        "type": "Full-time",
+        "summary": "Developed scalable consumer applications across wellness platforms—focused on user experience, new features, and production-grade delivery.",
+        "highlights": [
+          "Built referral workflows for Man Matters & Little Joys supporting 160+ daily orders and contributing to ₹26M+ referral revenue across brands.",
+          "Reduced referral fraud from 50% to 27% through client-side validation, contact synchronization, and optimized referral journeys.",
+          "Integrated Mixpanel, CleverTap, and webhook-driven analytics to improve referral acquisition, tracking, and engagement.",
+          "Shipped WHO-standard BMI and growth tracking dashboards with Chart.js, improving monthly retention by 8.5%.",
+          "Integrated ROOK APIs for near real-time wearable dashboards covering activity, sleep, milestones, and wellness insights.",
+          "Built conversational web and React Native interfaces for an AI-assisted pediatric consultation platform with expert handoff."
+        ],
+        "stack": ["React.js", "Next.js", "React Native", "TypeScript", "Chart.js", "Mixpanel", "CleverTap", "ROOK APIs"]
+      },
+      {
+        "company": "CarveNiche Technologies Pvt. Ltd.",
+        "role": "Associate Software Developer",
+        "period": "Jul 2022 — Aug 2023",
+        "location": "Mumbai, India",
+        "type": "Full-time",
+        "summary": "Developed responsive customer-facing web applications, reusable UI systems, and third-party API integrations for production delivery.",
+        "highlights": [
+          "Built responsive web apps and reusable React.js components to improve maintainability and development speed.",
+          "Integrated Twilio APIs and Google Calendar scheduling to automate communication and booking workflows.",
+          "Collaborated with cross-functional teams to ship production-ready responsive web applications."
+        ],
+        "stack": ["React.js", "JavaScript", "Twilio API", "Google Calendar API", "REST APIs"]
+      }
+    ]
+  },
+  "education": [
+    {
+      "school": "Masai School",
+      "program": "Full Stack Web Development",
+      "location": "Bangalore"
+    },
+    {
+      "school": "S.S. & L.S. Patkar Varde College",
+      "program": "Bachelor of Computer Applications",
+      "location": "Mumbai"
+    }
+  ],
+  "certifications": [
+    "Complete ReactJS Developer Bootcamp — Nagarro Bootcamp"
+  ],
+  "approach": {
+    "kicker": "How I work",
+    "title": "Product thinking, carried across the stack.",
+    "items": [
+      {
+        "focus": "From ambiguity to interface",
+        "title": "Translate complex workflows into clear product experiences",
+        "description": "I start by finding the decision a user is trying to make. Components, states, and animations then support that decision rather than compete with it."
+      },
+      {
+        "focus": "From prototype to system",
+        "title": "Design for the second version",
+        "description": "Pipelines are split into measurable stages, integrations sit behind boundaries, and model behavior is treated as a dependency that will change."
+      },
+      {
+        "focus": "From output to trust",
+        "title": "Build feedback into intelligent products",
+        "description": "Streaming progress, citations, evaluation jobs, and explicit failure paths make AI behavior easier to understand and improve."
+      }
+    ]
+  },
+  "writing": {
+    "kicker": "Notes from the workbench",
+    "title": "Writing is the next layer.",
+    "description": "A future home for architecture notes, retrieval experiments, prompt patterns, and honest postmortems from building AI products.",
+    "topics": ["RAG evaluation in practice", "Designing interruptible agents", "Streaming UX for long-running AI work"]
+  },
+  "contact": {
+    "kicker": "Start a conversation",
+    "title": "Let’s build an AI product people can actually trust.",
+    "description": "I’m interested in Generative AI engineering opportunities, ambitious product teams, and collaborations where technical depth meets thoughtful user experience.",
+    "primaryCta": "Message me on LinkedIn",
+    "secondaryCta": "Explore GitHub"
+  },
+  "footer": {
+    "note": "Designed and engineered with intention.",
+    "copyright": "© 2026 Prathamesh Mungekar"
+  }
+}
