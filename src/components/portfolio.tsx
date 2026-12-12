@@ -371,25 +371,23 @@ function HeroBackdrop() {
               strokeDasharray={index % 2 === 0 ? "3 9" : "1 7"}
             />
           ))}
-          {!reducedMotion && (
-            <motion.g
-              animate={{ rotate: 360 }}
-              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-            >
-              <path
-                d="M0 0 L0 -280"
-                stroke="url(#hero-beam)"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M0 0 L52 -270"
-                stroke="rgba(94,234,212,0.07)"
-                strokeWidth="40"
-                strokeLinecap="round"
-              />
-            </motion.g>
-          )}
+          <motion.g
+            animate={reducedMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+          >
+            <path
+              d="M0 0 L0 -280"
+              stroke="url(#hero-beam)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0 0 L52 -270"
+              stroke="rgba(94,234,212,0.07)"
+              strokeWidth="40"
+              strokeLinecap="round"
+            />
+          </motion.g>
         </g>
 
         {links.map(([a, b], index) => {
@@ -428,24 +426,28 @@ function HeroBackdrop() {
                 strokeWidth="1"
                 opacity="0.3"
               />
-              {!reducedMotion && (
-                <motion.circle
-                  r="3.4"
-                  fill="#5eead4"
-                  filter="url(#soft-glow)"
-                  animate={{
-                    cx: xs,
-                    cy: ys,
-                    opacity: [0, 1, 1, 0]
-                  }}
-                  transition={{
-                    duration: 3.5,
-                    delay: packet.delay,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-              )}
+              <motion.circle
+                r="3.4"
+                fill="#5eead4"
+                filter="url(#soft-glow)"
+                cx={xs[0]}
+                cy={ys[0]}
+                animate={
+                  reducedMotion
+                    ? undefined
+                    : {
+                        cx: xs,
+                        cy: ys,
+                        opacity: [0, 1, 1, 0]
+                      }
+                }
+                transition={{
+                  duration: 3.5,
+                  delay: packet.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
             </g>
           );
         })}
@@ -500,18 +502,20 @@ function HeroBackdrop() {
           }
           transition={{ duration: 2.2, repeat: Infinity }}
         />
-        {!reducedMotion && (
-          <motion.circle
-            cx="1160"
-            cy="280"
-            r="22"
-            stroke="rgba(94,234,212,0.35)"
-            strokeWidth="1"
-            animate={{ scale: [1, 1.7, 1], opacity: [0.45, 0, 0.45] }}
-            transition={{ duration: 3.2, repeat: Infinity }}
-            style={{ transformOrigin: "1160px 280px" }}
-          />
-        )}
+        <motion.circle
+          cx="1160"
+          cy="280"
+          r="22"
+          stroke="rgba(94,234,212,0.35)"
+          strokeWidth="1"
+          animate={
+            reducedMotion
+              ? undefined
+              : { scale: [1, 1.7, 1], opacity: [0.45, 0, 0.45] }
+          }
+          transition={{ duration: 3.2, repeat: Infinity }}
+          style={{ transformOrigin: "1160px 280px" }}
+        />
 
         <motion.rect
           x="698"
@@ -568,22 +572,24 @@ function HeroBackdrop() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.7 + index * 0.12, duration: 0.45 }}
             />
-            {!reducedMotion && (
-              <motion.circle
-                cx={stage.x}
-                cy={stage.y}
-                r="5"
-                stroke="#5eead4"
-                strokeWidth="1"
-                animate={{ scale: [1, 2.2, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{
-                  duration: 2.6,
-                  delay: index * 0.55,
-                  repeat: Infinity
-                }}
-                style={{ transformOrigin: `${stage.x}px ${stage.y}px` }}
-              />
-            )}
+            <motion.circle
+              cx={stage.x}
+              cy={stage.y}
+              r="5"
+              stroke="#5eead4"
+              strokeWidth="1"
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { scale: [1, 2.2, 1], opacity: [0.5, 0, 0.5] }
+              }
+              transition={{
+                duration: 2.6,
+                delay: index * 0.55,
+                repeat: Infinity
+              }}
+              style={{ transformOrigin: `${stage.x}px ${stage.y}px` }}
+            />
             <text
               x={stage.x}
               y={stage.y + 24}
@@ -635,6 +641,27 @@ function HeroBackdrop() {
   );
 }
 
+const accentBorder: Record<Project["accent"], string> = {
+  cyan: "rgba(94,234,212,.45)",
+  violet: "rgba(165,180,252,.45)",
+  amber: "rgba(251,191,36,.42)",
+  rose: "rgba(251,113,133,.45)"
+};
+
+const accentText: Record<Project["accent"], string> = {
+  cyan: "text-teal-300",
+  violet: "text-sky-300",
+  amber: "text-amber-300",
+  rose: "text-rose-300"
+};
+
+const accentGlow: Record<Project["accent"], string> = {
+  cyan: "bg-teal-400/10",
+  violet: "bg-sky-400/10",
+  amber: "bg-amber-400/10",
+  rose: "bg-rose-400/10"
+};
+
 function ArchitectureFlow({
   project,
   compact = false
@@ -661,12 +688,7 @@ function ArchitectureFlow({
               className={cn("flow-node", `flow-node-${project.accent}`)}
               initial={{ borderColor: "rgba(255,255,255,.09)" }}
               whileInView={{
-                borderColor:
-                  project.accent === "cyan"
-                    ? "rgba(94,234,212,.45)"
-                    : project.accent === "violet"
-                      ? "rgba(165,180,252,.45)"
-                      : "rgba(251,191,36,.42)"
+                borderColor: accentBorder[project.accent]
               }}
               transition={{ delay: index * 0.12, duration: 0.6 }}
               viewport={{ once: true }}
@@ -687,9 +709,7 @@ function ArchitectureFlow({
       <motion.div
         className={cn(
           "absolute inset-y-0 w-24 blur-2xl",
-          project.accent === "cyan" && "bg-teal-400/10",
-          project.accent === "violet" && "bg-sky-400/10",
-          project.accent === "amber" && "bg-amber-400/10"
+          accentGlow[project.accent]
         )}
         animate={{ x: ["-120%", "850%"] }}
         transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
@@ -732,11 +752,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       >
         <div className="grid gap-0 lg:grid-cols-[.84fr_1.16fr]">
           <div className="flex flex-col p-6 sm:p-9 lg:p-11">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-xs text-zinc-600">
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 whitespace-nowrap font-mono text-xs text-zinc-600">
                 {project.number} / 0{data.projects.length}
               </span>
-              <span className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
                 {project.status}
               </span>
             </div>
@@ -744,9 +764,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <p
                 className={cn(
                   "font-mono text-xs uppercase tracking-[0.18em]",
-                  project.accent === "cyan" && "text-teal-300",
-                  project.accent === "violet" && "text-sky-300",
-                  project.accent === "amber" && "text-amber-300"
+                  accentText[project.accent]
                 )}
               >
                 {project.category}

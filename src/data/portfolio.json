@@ -48,7 +48,7 @@
   },
   "proofPoints": [
     { "value": "3+", "label": "years of experience" },
-    { "value": "3", "label": "production AI products" },
+    { "value": "4", "label": "production AI products" },
     { "value": "RAG → Agents", "label": "systems, not demos" },
     { "value": "₹26M+", "label": "referral revenue impact" }
   ],
@@ -86,87 +86,115 @@
   },
   "projects": [
     {
-      "id": "smart-match",
+      "id": "smart-resume",
       "number": "01",
-      "name": "SmartMatch",
-      "tagline": "An AI recruitment platform with resume parsing, ATS scoring, semantic matching, and interview reports.",
-      "category": "AI recruitment platform",
+      "name": "Smart Resume",
+      "tagline": "An AI recruitment product that parses a resume, scores the fit, and runs the interview.",
+      "category": "AI recruitment",
       "status": "Live product",
       "accent": "cyan",
-      "problem": "Job seekers have plenty of listings but very little signal: which role fits, why it fits, and what to improve before applying.",
-      "solution": "SmartMatch converts unstructured resumes into structured profiles, compares them with role requirements, and turns gaps into concrete next actions.",
-      "outcome": "Built resume parsing, ATS scoring, semantic job matching, and AI-generated interview reports into one recruitment workflow.",
+      "problem": "A resume is unstructured text, and a job listing rarely explains why it fits or what to fix before applying.",
+      "solution": "Smart Resume extracts a structured profile, matches it against roles in a vector index, and turns the gaps into ATS feedback, cover letters, and an interview.",
+      "outcome": "Resume upload, LlamaCloud extraction, semantic job matching, ATS analysis, and voice interviews with generated reports.",
       "github": "https://github.com/prathamsm7/smart-match",
       "demo": "https://smart-match-weld.vercel.app",
-      "caseStudy": "#smart-match",
-      "stack": ["Next.js", "TypeScript", "Node.js", "Gemini", "LlamaCloud Extract", "Qdrant", "Redis", "PostgreSQL"],
-      "ai": ["Structured extraction", "Zod schemas", "Semantic search", "AI interviewer", "Candidate evaluation"],
+      "caseStudy": "#smart-resume",
+      "stack": ["Next.js", "TypeScript", "Gemini", "OpenAI", "LlamaCloud Extract", "Qdrant", "Upstash Redis", "Prisma"],
+      "ai": ["Structured extraction", "Zod schemas", "Semantic matching", "ATS analysis", "Voice interviews"],
       "tradeoffs": [
-        "Used Gemini, LlamaCloud Extract, and Zod schemas for reliable structured JSON resume outputs.",
-        "Built a resume-aware AI interviewer with adaptive follow-ups and automated evaluation.",
-        "Optimized semantic search and performance with Qdrant vector search and Redis caching."
+        "Used LlamaCloud Extract, Gemini, and Zod schemas so resume JSON stays in one reliable shape.",
+        "Ran semantic matching in Qdrant and cached hot reads in Upstash Redis for a serverless Next.js app.",
+        "Added a voice interviewer on Vapi or Deepgram, with a written report after the conversation."
       ],
-      "lessons": "The quality of an AI recommendation is bounded by the quality and traceability of its intermediate representation.",
+      "lessons": "A recommendation is only as useful as the structured profile it was matched against.",
       "architecture": {
         "input": "Resume",
-        "stages": ["Extract", "Normalize", "Embed", "Retrieve", "Explain"],
-        "output": "Career intelligence"
+        "stages": ["Extract", "Normalize", "Embed", "Match", "Interview"],
+        "output": "Role fit"
+      }
+    },
+    {
+      "id": "trip-planner",
+      "number": "02",
+      "name": "Safar AI",
+      "tagline": "A chat trip planner that keeps the brief and fills in research, travel, stays, and a day plan.",
+      "category": "Trip planner",
+      "status": "Live product",
+      "accent": "amber",
+      "problem": "Planning a trip splits intent across flight lists, train times, hotels, weather, and an itinerary that goes stale the moment one fact changes.",
+      "solution": "Safar AI keeps origin, dates, travellers, budget, and notes on a trip brief. A LangGraph supervisor asks when a required fact is missing, then calls one tool per search.",
+      "outcome": "Streamed chat over flights, trains, hotels, weather, and a day plan, with Postgres trip memory, safety checks, and a DeepEval suite.",
+      "github": "https://github.com/prathamsm7/trip-planner",
+      "demo": "https://trip-planner-jet-mu.vercel.app",
+      "caseStudy": "#trip-planner",
+      "stack": ["Next.js", "FastAPI", "LangGraph", "OpenAI", "SerpAPI", "Tavily", "Postgres"],
+      "ai": ["Supervisor agent", "Tool calling", "Trip memory", "Guardrails", "DeepEval"],
+      "tradeoffs": [
+        "Modeled the planner as a LangGraph supervisor with one tool per feature, capped by a step budget.",
+        "Pulled flights and hotels from SerpAPI, weather and open facts from Tavily, and trains from RailCore.",
+        "Checked the user message, the reply, and tool text before anything is shown, and scored real conversations with DeepEval."
+      ],
+      "lessons": "A planner stays honest when the trip state is explicit and a missing result is allowed to stay missing.",
+      "architecture": {
+        "input": "Trip brief",
+        "stages": ["Clarify", "Search", "Select", "Plan", "Guard"],
+        "output": "Day plan"
+      }
+    },
+    {
+      "id": "salon-agent",
+      "number": "03",
+      "name": "Salon Agent",
+      "tagline": "A voice receptionist that searches services, checks the book, and confirms the appointment.",
+      "category": "Voice agent",
+      "status": "Live product",
+      "accent": "rose",
+      "problem": "Salon booking still waits on someone to answer, look up a service, find a free slot, and write it down before the caller hangs up.",
+      "solution": "Tara takes voice or text over a WebSocket. Deepgram handles listen, think, and speak, while FastAPI tools search the catalog, check availability, and book.",
+      "outcome": "A reception desk with a live mic, vector catalog search, Postgres bookings, Google Calendar, and Langfuse traces on each session.",
+      "github": "https://github.com/prathamsm7/salon-agent",
+      "demo": "https://salon-agent-gules.vercel.app",
+      "caseStudy": "#salon-agent",
+      "stack": ["Next.js", "FastAPI", "Deepgram", "Upstash Vector", "PostgreSQL", "Google Calendar", "Langfuse"],
+      "ai": ["Voice agent", "Tool calling", "Catalog search", "Booking tools", "Session traces"],
+      "tradeoffs": [
+        "Kept listen, think, and speak on Deepgram and left every booking change in a FastAPI tool.",
+        "Searched services in Upstash Vector and stored slots, bookings, and conversation state in Postgres.",
+        "Wrote confirmed appointments through Google Calendar so a voice turn changes the real schedule."
+      ],
+      "lessons": "A voice agent is only finished when the tool it calls changes the booking, and the trace shows which tool ran.",
+      "architecture": {
+        "input": "Caller",
+        "stages": ["Listen", "Search", "Book", "Confirm", "Trace"],
+        "output": "Appointment"
       }
     },
     {
       "id": "docuvision",
-      "number": "02",
+      "number": "04",
       "name": "DocuVision",
-      "tagline": "A multimodal RAG platform for grounded conversations with PDFs and YouTube videos.",
+      "tagline": "A multimodal RAG product for grounded conversations with PDFs and YouTube videos.",
       "category": "Multimodal RAG",
       "status": "Evaluation-ready",
       "accent": "violet",
-      "problem": "Long-form knowledge is hard to navigate, and generic chat answers are impossible to trust without evidence.",
-      "solution": "DocuVision ingests video and document sources, builds a retrieval layer, streams grounded responses, and preserves citations back to source context.",
-      "outcome": "Separate ingestion and query pipelines with LangGraph, Jina reranking, streaming answers, and automated RAG evaluation.",
+      "problem": "Long videos and PDFs are hard to navigate, and a chat answer is hard to trust when it cannot point back to the source.",
+      "solution": "DocuVision ingests a YouTube URL or a PDF, builds a retrieval layer, and streams an answer with citations while the source is still in view.",
+      "outcome": "Separate LangGraph ingest and query pipelines, Jina reranking, streaming answers, and background RAG evaluation.",
       "github": "https://github.com/prathamsm7/youtube-video-notes",
       "demo": "https://youtube-video-notes-orpin.vercel.app",
       "caseStudy": "#docuvision",
-      "stack": ["Next.js", "LangGraph", "OpenAI", "Qdrant", "Jina AI", "Trigger.dev", "LangSmith"],
-      "ai": ["Chunking", "Semantic retrieval", "Jina reranking", "Streaming generation", "RAG evaluation"],
+      "stack": ["Next.js", "LangGraph", "OpenAI", "PostgreSQL", "Qdrant", "Jina AI", "Trigger.dev"],
+      "ai": ["Chunking", "Semantic retrieval", "Jina reranking", "Streaming answers", "RAG evaluation"],
       "tradeoffs": [
-        "Designed separate ingestion and query pipelines with optimized chunking and semantic retrieval.",
-        "Improved retrieval quality using OpenAI embeddings, Qdrant, and Jina reranking with streaming responses.",
-        "Built evaluation pipelines for groundedness, correctness, retrieval relevance, and context recall."
+        "Split ingest and query into separate LangGraph pipelines, with PDF parsing through Unstructured.",
+        "Stored source metadata in Postgres and chunk embeddings in per-source Qdrant collections, then reranked with Jina.",
+        "Scored golden sets for correctness, groundedness, helpfulness, retrieval relevance, and context recall on Trigger.dev."
       ],
-      "lessons": "A credible RAG product needs evaluation, citations, and failure states—not only a vector database and a prompt.",
+      "lessons": "A RAG product earns trust with citations, a visible ingest state, and an eval job that can fail in the open.",
       "architecture": {
         "input": "Video / PDF",
         "stages": ["Parse", "Chunk", "Embed", "Rerank", "Ground"],
         "output": "Cited answer"
-      }
-    },
-    {
-      "id": "safar-ai",
-      "number": "03",
-      "name": "Safar AI",
-      "tagline": "A graph-based conversational travel planner with real-time tools and multi-turn memory.",
-      "category": "Agentic workflow",
-      "status": "Live prototype",
-      "accent": "amber",
-      "problem": "Trip planning fragments intent across search tabs, weather checks, flight lists, hotel options, and an itinerary that quickly becomes stale.",
-      "solution": "Safar AI coordinates specialized planning steps through LangGraph, streams progress, asks for clarification, and preserves thread context across the journey.",
-      "outcome": "Personalized itineraries powered by weather, flight, hotel, and destination tools with clarification workflows and streaming responses.",
-      "github": "https://github.com/prathamsm7/trip-planner",
-      "demo": "https://trip-planner-jet-mu.vercel.app",
-      "caseStudy": "#safar-ai",
-      "stack": ["FastAPI", "LangGraph", "OpenAI", "Tavily", "Next.js"],
-      "ai": ["Planner agent", "Tool calling", "Conversation memory", "Clarification flows", "Streaming responses"],
-      "tradeoffs": [
-        "Modeled planning as an explicit LangGraph workflow rather than a single unconstrained agent loop.",
-        "Integrated weather, flight, hotel, and destination search through Tavily and external APIs.",
-        "Added follow-up clarification, conversation memory, and streaming for multi-turn planning."
-      ],
-      "lessons": "Agents become reliable when state, tools, and transitions are designed explicitly—and when the user can see what is happening.",
-      "architecture": {
-        "input": "Travel intent",
-        "stages": ["Clarify", "Plan", "Search", "Compare", "Compose"],
-        "output": "Actionable itinerary"
       }
     }
   ],
@@ -182,7 +210,7 @@
     {
       "title": "Generative AI",
       "description": "Designing the model-facing system, not only calling an API.",
-      "skills": ["Google Gemini", "OpenAI", "LangGraph", "LangChain", "RAG", "Prompt engineering", "AI agents", "Tool calling", "LLM evaluation"]
+      "skills": ["Google Gemini", "OpenAI", "LangGraph", "LangChain", "RAG", "Prompt engineering", "AI agents", "Voice agents", "Tool calling", "LLM evaluation"]
     },
     {
       "title": "Frontend",
@@ -197,7 +225,7 @@
     {
       "title": "AI infrastructure",
       "description": "Connecting retrieval, storage, and evaluation to production runtimes.",
-      "skills": ["Qdrant", "PostgreSQL", "Prisma", "Redis", "Trigger.dev", "LangSmith", "OpenEvals", "LlamaCloud Extract", "Jina AI"]
+      "skills": ["Qdrant", "Upstash Vector", "PostgreSQL", "Prisma", "Redis", "Trigger.dev", "LangSmith", "Langfuse", "OpenEvals", "LlamaCloud Extract", "Jina AI", "Deepgram"]
     }
   ],
   "principles": [
