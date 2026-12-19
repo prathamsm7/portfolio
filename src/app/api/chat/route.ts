@@ -6,9 +6,9 @@ import {
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const region = process.env.AWS_REGION ?? "us-east-1";
-const knowledgeBaseId = process.env.BEDROCK_KNOWLEDGE_BASE_ID ?? "XFGHMIHNBD";
-const memoryId = process.env.BEDROCK_AGENTCORE_MEMORY_ID ?? "portfolio_memory-RsfxhTBaqk";
+const region = process.env.AWS_REGION;
+const knowledgeBaseId = process.env.BEDROCK_KNOWLEDGE_BASE_ID;
+const memoryId = process.env.BEDROCK_AGENTCORE_MEMORY_ID;
 
 const client = new BedrockAgentRuntimeClient({ region });
 
@@ -94,6 +94,13 @@ export async function POST(request: Request) {
 
   if (!query || query.length > 500) {
     return Response.json({ error: "Query must be 1–500 characters." }, { status: 400 });
+  }
+
+  if (!region || !knowledgeBaseId || !memoryId) {
+    return Response.json(
+      { error: "Missing AWS_REGION, BEDROCK_KNOWLEDGE_BASE_ID, or BEDROCK_AGENTCORE_MEMORY_ID." },
+      { status: 500 }
+    );
   }
 
   const encoder = new TextEncoder();
