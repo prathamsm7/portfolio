@@ -9,8 +9,16 @@ export const maxDuration = 60;
 const region = process.env.AWS_REGION;
 const knowledgeBaseId = process.env.BEDROCK_KNOWLEDGE_BASE_ID;
 const memoryId = process.env.BEDROCK_AGENTCORE_MEMORY_ID;
+const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
+const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
 
-const client = new BedrockAgentRuntimeClient({ region });
+const client = new BedrockAgentRuntimeClient({
+  region,
+  credentials:
+    accessKeyId && secretAccessKey
+      ? { accessKeyId, secretAccessKey }
+      : undefined
+});
 
 type ChatEvent = { type: "text"; text: string } | { type: "error"; message: string };
 
@@ -99,6 +107,13 @@ export async function POST(request: Request) {
   if (!region || !knowledgeBaseId || !memoryId) {
     return Response.json(
       { error: "Missing AWS_REGION, BEDROCK_KNOWLEDGE_BASE_ID, or BEDROCK_AGENTCORE_MEMORY_ID." },
+      { status: 500 }
+    );
+  }
+
+  if (process.env.VERCEL === "1" && (!accessKeyId || !secretAccessKey)) {
+    return Response.json(
+      { error: "Missing AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY." },
       { status: 500 }
     );
   }
