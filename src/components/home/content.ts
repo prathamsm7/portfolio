@@ -235,7 +235,7 @@ export function answerPortfolioQuery(query: string): Answer {
     };
   }
   return {
-    text: "Prathamesh Mungekar is a Generative AI Engineer with 3+ years of experience (Mosaic Wellness, CarveNiche) and 4 production AI products: Smart-Match (Deepgram voice + Guardrails + DeepEval/RAGAS), Safar AI (LangGraph trip planner), Salon Agent (Deepgram voice + Langfuse), and DocuVision (multimodal RAG + Jina reranking). Try asking about any project or impact metric!",
-    cite: { label: "Explore Work", href: "#work" }
+    text: "I can only answer questions about my profile. I don't have an answer for that.",
+    cite: { label: "Profile", href: "#top" }
   };
 }
